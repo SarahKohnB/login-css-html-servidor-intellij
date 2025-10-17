@@ -14,8 +14,15 @@ public class ServidorHttpSimples {
             enviarArquivo(troca, "index.html", "text/html");
                 });
 
-        servidor.createContext("/sucesso", troca ->{
-            enviarArquivo(troca, "sucesso.html", "text/html");
+        servidor.createContext("/comum", troca ->{
+            enviarArquivo(troca, "comum.html", "text/html");
+        });
+
+        servidor.createContext("/adm", troca ->{
+            enviarArquivo(troca, "adm.html", "text/html");
+        });
+        servidor.createContext("/perfil", troca ->{
+            enviarArquivo(troca, "perfil.html", "text/html");
         });
 
         servidor.createContext("/estilo.css", troca ->{
@@ -28,13 +35,18 @@ public class ServidorHttpSimples {
             partes = query.split("&");
             String usuario = partes[0].replace("usuario=", "");
             String senha = partes[1].replace("senha=", "");
+            String perfil = partes[2].replace("perfil=", "");
 
-            if (usuario.equals("sarah") && senha.equals("123")){
+            if (usuario.equals("sarah") && senha.equals("123") && perfil.equals("comum")){
                 System.out.println("Acesso autorizado");
-                troca.getResponseHeaders().set("Location", "/sucesso");
+                troca.getResponseHeaders().set("Location", "/comum");
                 troca.sendResponseHeaders(302, -1); //deu certo o envio para a rota de sucesso, se fosse erro seria tipo (404 erro)
-            }
-            else{
+
+            } else if (usuario.equals("sarah") && senha.equals("123") && perfil.equals("adm")) {
+                System.out.println("Acesso autorizado");
+                troca.getResponseHeaders().set("Location", "/adm");
+                troca.sendResponseHeaders(302, -1);
+            } else{
                 System.out.println("Acesso negado");
             }
             System.out.println(usuario);
